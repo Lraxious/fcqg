@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fastcore IT Solutions - Quotation Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <img src="assets/imgs/fastcore-logo.png" alt="FastCore" class="app-logo" onerror="this.style.display='none'">
+            <div class="app-title">Quotation Generator</div>
+        </header>
+
+        <!-- Agent Selector -->
+        <section class="card">
+            <label for="agentSelect" class="card-label">Sales Agent</label>
+            <select id="agentSelect">
+                <option value="">-- Select Agent --</option>
+                <option value="0">Angela Acosta - Manager</option>
+                <option value="1">Curt Javier - Supervisor</option>
+                <option value="2">Louise Magsayo - Technical Field Officer</option>
+                <option value="3">Jin Kalinga - Operations Officer</option>
+                <option value="4">Ipe Ambanloc - Technical Field Officer</option>
+            </select>
+        </section>
+
+        <!-- Client Details -->
+        <section class="card">
+            <div class="card-heading">Client Details</div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="refNumber">REF #</label>
+                    <input type="text" id="refNumber" placeholder="FCJ1">
+                </div>
+                <div class="field">
+                    <label for="quoteDate">Date</label>
+                    <input type="date" id="quoteDate">
+                </div>
+            </div>
+
+            <label for="clientCompany">Company</label>
+            <input type="text" id="clientCompany" placeholder="Company Name">
+
+            <label for="clientAddress">Address</label>
+            <textarea id="clientAddress" rows="2" placeholder="Company Address"></textarea>
+
+            <label for="contactPerson">Contact Person</label>
+            <input type="text" id="contactPerson" placeholder="Full Name">
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="contactNumber">Contact Number</label>
+                    <input type="tel" id="contactNumber" placeholder="0917-xxx-xxxx">
+                </div>
+                <div class="field">
+                    <label for="contactEmail">Email</label>
+                    <input type="email" id="contactEmail" placeholder="email@company.com">
+                </div>
+            </div>
+        </section>
+
+        <!-- Items Order List -->
+        <section class="card">
+            <div class="card-heading">Items</div>
+
+            <div class="add-row">
+                <select id="productSelect">
+                    <option value="">-- Select Product --</option>
+                </select>
+                <button type="button" id="addItemBtn" class="btn-accent">+ ADD</button>
+            </div>
+
+            <div id="orderItems" class="order-items">
+                <div id="emptyMsg" class="empty-state">No items added yet</div>
+            </div>
+
+            <!-- Discount / Install / VAT -->
+            <div class="summary-controls">
+                <div class="field-row">
+                    <div class="field">
+                        <label for="discountInput">Discount (PHP)</label>
+                        <div class="input-group">
+                            <input type="number" id="discountInput" value="0" min="0" step="0.01">
+                            <button type="button" id="discount30Btn" class="btn-pct">30%</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="vatSelect">VAT</label>
+                        <select id="vatSelect">
+                            <option value="exclusive">Exclusive</option>
+                            <option value="inclusive">Inclusive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="installCostInput">Installation Cost (PHP)</label>
+                        <input type="number" id="installCostInput" value="0" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Running Totals -->
+            <div class="running-totals">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="runSubtotal">0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Discount</span>
+                    <span id="runDiscount">0.00</span>
+                </div>
+                <div class="total-row" id="runInstallRow" style="display:none;">
+                    <span>Installation</span>
+                    <span id="runInstallCost">0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>VAT</span>
+                    <span id="runVat">Exclusive</span>
+                </div>
+                <div class="total-row total-grand">
+                    <span>GRAND TOTAL</span>
+                    <span id="runGrandTotal">0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes -->
+        <section class="card">
+            <div class="card-heading">Notes</div>
+            <div class="add-row">
+                <input type="text" id="noteInput" placeholder="Add a note...">
+                <button type="button" id="addNoteBtn" class="btn-accent">+ ADD</button>
+            </div>
+            <ul id="notesList" class="notes-list"></ul>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="action-bar">
+            <button id="previewBtn" class="btn-outline">Preview</button>
+            <button id="downloadBtn" class="btn-primary" disabled>Download PDF</button>
+        </div>
+
+    </div>
+
+    <!-- Quotation Preview Overlay -->
+    <div id="previewOverlay" class="preview-overlay hidden">
+        <div class="preview-bar">
+            <button id="closePreview" class="btn-outline">Close</button>
+            <button id="downloadBtn2" class="btn-primary">Download PDF</button>
+        </div>
+        <div id="quotationPreview" class="quotation-page"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
