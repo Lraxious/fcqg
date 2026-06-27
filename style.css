@@ -561,6 +561,26 @@ button {
     color: var(--white);
 }
 
+.total-grand input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--red);
+    color: var(--white);
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-align: right;
+    width: 120px;
+    padding: 2px 0;
+    font-family: inherit;
+    -moz-appearance: textfield;
+}
+
+.total-grand input::-webkit-outer-spin-button,
+.total-grand input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
 /* ========================
    NOTES LIST
    ======================== */
@@ -701,7 +721,7 @@ button {
     padding: 30px 40px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     font-family: 'Century Gothic', 'CenturyGothic', AppleGothic, sans-serif;
-    font-size: 9pt;
+    font-size: 10pt;
     color: #222;
     line-height: 1.4;
 }
@@ -725,7 +745,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 8pt;
+    font-size: 9pt;
     color: #999;
     border: 1px dashed #ccc;
 }
@@ -735,13 +755,13 @@ button {
 }
 
 .q-header-address .address-line {
-    font-size: 11pt;
+    font-size: 12pt;
     font-weight: 700;
     color: #222;
 }
 
 .q-header-address .phone-line {
-    font-size: 9pt;
+    font-size: 10pt;
     color: #444;
     margin-top: 2px;
 }
@@ -757,7 +777,7 @@ button {
     width: 100%;
     border-collapse: collapse;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 9pt;
+    font-size: 10pt;
 }
 
 .q-info-table td {
@@ -767,7 +787,7 @@ button {
 }
 
 .q-title {
-    font-size: 20pt;
+    font-size: 21pt;
     font-weight: 700;
     color: #222;
     font-style: italic;
@@ -795,23 +815,20 @@ td.q-cv {
     padding: 3px 6px;
 }
 
-/* Right-side labels need left spacing from the left value column */
-.q-info-table tr td:nth-child(4).q-cl {
-    padding-left: 12px;
-}
+
 
 .q-dark-line {
     border: none;
-    height: 1.5px;
+    height: 2.5px;
     background: #333;
-    margin: 6px 0;
+    margin-bottom: 24px;
 }
 
 
 .q-items-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 8pt;
+    font-size: 9pt;
     margin-bottom: 6px;
 }
 
@@ -821,7 +838,7 @@ td.q-cv {
     padding: 6px 8px;
     text-align: left;
     font-weight: 600;
-    font-size: 9pt;
+    font-size: 10pt;
 }
 
 .q-items-table thead th.col-right {
@@ -840,12 +857,12 @@ td.q-cv {
 
 .q-items-table .item-name {
     font-weight: 700;
-    font-size: 9pt;
+    font-size: 10pt;
 }
 
 .q-items-table .item-desc {
     color: #555;
-    font-size: 8pt;
+    font-size: 9pt;
     white-space: pre-line;
 }
 
@@ -883,7 +900,7 @@ td.q-cv {
     display: flex;
     justify-content: space-between;
     margin-bottom: 24px;
-    font-size: 8pt;
+    font-size: 9pt;
 }
 
 .q-notes {
@@ -891,7 +908,7 @@ td.q-cv {
 }
 
 .q-notes strong {
-    font-size: 9pt;
+    font-size: 10pt;
 }
 
 .q-notes p {
@@ -902,7 +919,7 @@ td.q-cv {
 
 .q-totals-table {
     border-collapse: collapse;
-    font-size: 9pt;
+    font-size: 10pt;
     min-width: 240px;
 }
 
@@ -942,7 +959,7 @@ td.q-cv {
 .q-signature {
     margin-top: 24px;
     font-family: 'Bahnschrift', 'Segoe UI', Calibri, sans-serif;
-    font-size: 9pt;
+    font-size: 10pt;
     text-align: left;
 }
 
@@ -954,14 +971,14 @@ td.q-cv {
 
 .q-signature .sig-caption {
     font-style: italic;
-    font-size: 8pt;
+    font-size: 9pt;
     color: #555;
     width: 260px;
     text-align: center;
 }
 
 .q-terms {
-    font-size: 8pt;
+    font-size: 9pt;
     font-style: italic;
     line-height: 1.5;
     color: #333;
@@ -970,7 +987,7 @@ td.q-cv {
 }
 
 .q-terms h3 {
-    font-size: 10pt;
+    font-size: 11pt;
     font-style: normal;
     font-weight: 700;
     margin-bottom: 10px;
@@ -987,7 +1004,7 @@ td.q-cv {
 .q-prepared-by {
     margin-top: 24px;
     font-style: italic;
-    font-size: 9pt;
+    font-size: 10pt;
 }
 
 .q-prepared-by .prep-label {
@@ -997,7 +1014,7 @@ td.q-cv {
 .q-prepared-by .prep-name {
     font-weight: 700;
     font-style: normal;
-    font-size: 10pt;
+    font-size: 11pt;
 }
 
 .q-prepared-by .prep-title {
@@ -1007,7 +1024,7 @@ td.q-cv {
 
 .sig-label {
     font-weight: 700;
-    font-size: 9pt;
+    font-size: 10pt;
     font-style: italic;
     color: #222;
 }
@@ -1024,10 +1041,10 @@ td.q-cv {
 
     .quotation-page {
         padding: 20px 16px;
-        font-size: 8pt;
+        font-size: 9pt;
     }
 
     .q-title {
-        font-size: 16pt;
+        font-size: 17pt;
     }
 }

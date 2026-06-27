@@ -227,13 +227,65 @@ function recalcTotals() {
     var discount = parseFloat(document.getElementById("discountInput").value) || 0;
     var installCost = parseFloat(document.getElementById("installCostInput").value) || 0;
     var vatType = document.getElementById("vatSelect").value;
-    var grandTotal = subtotal - discount + installCost;
-    if (grandTotal < 0) grandTotal = 0;
+    var baseTotal = subtotal - discount + installCost;
+    if (baseTotal < 0) baseTotal = 0;
+    var vatAmount = 0;
+    if (vatType === "inclusive") {
+        vatAmount = Math.round(baseTotal * 0.12 * 100) / 100;
+    }
+    var grandTotal = baseTotal + vatAmount;
 
     document.getElementById("runSubtotal").textContent = formatNumber(subtotal);
     document.getElementById("runDiscount").textContent = formatNumber(discount);
-    document.getElementById("runVat").textContent = vatType === "inclusive" ? "Inclusive" : "Exclusive";
-    document.getElementById("runGrandTotal").textContent = formatNumber(grandTotal);
+    document.getElementById("runVat").textContent = vatType === "inclusive" ? formatNumber(vatAmount) : "Exclusive";
+    document.getElementById("runGrandTotal").value = grandTotal.toFixed(2);
+
+    var installRow = document.getElementById("runInstallRow");
+    if (installCost > 0) {
+        installRow.style.display = "";
+        document.getElementById("runInstallCost").textContent = formatNumber(installCost);
+    } else {
+        installRow.style.display = "none";
+    }
+}
+
+function editGrandTotal(val) {
+    var newGrand = parseFloat(val) || 0;
+    if (newGrand < 0) newGrand = 0;
+
+    var subtotal = 0;
+    orderItems.forEach(function (item) {
+        subtotal += item.qty * item.price;
+    });
+    var installCost = parseFloat(document.getElementById("installCostInput").value) || 0;
+    var vatType = document.getElementById("vatSelect").value;
+
+    // Work backwards: grandTotal → baseTotal → discount
+    var baseTotal;
+    if (vatType === "inclusive") {
+        baseTotal = Math.round(newGrand / 1.12 * 100) / 100;
+    } else {
+        baseTotal = newGrand;
+    }
+
+    var discount = subtotal + installCost - baseTotal;
+    if (discount < 0) discount = 0;
+    discount = Math.round(discount * 100) / 100;
+
+    document.getElementById("discountInput").value = discount.toFixed(2);
+
+    // Recompute VAT from the actual baseTotal
+    var vatAmount = 0;
+    var actualBase = subtotal - discount + installCost;
+    if (actualBase < 0) actualBase = 0;
+    if (vatType === "inclusive") {
+        vatAmount = Math.round(actualBase * 0.12 * 100) / 100;
+    }
+
+    document.getElementById("runSubtotal").textContent = formatNumber(subtotal);
+    document.getElementById("runDiscount").textContent = formatNumber(discount);
+    document.getElementById("runVat").textContent = vatType === "inclusive" ? formatNumber(vatAmount) : "Exclusive";
+    document.getElementById("runGrandTotal").value = (actualBase + vatAmount).toFixed(2);
 
     var installRow = document.getElementById("runInstallRow");
     if (installCost > 0) {
@@ -360,11 +412,16 @@ function getFormData() {
     orderItems.forEach(function (item) {
         subtotal += item.qty * item.price;
     });
-    var grandTotal = subtotal - discount + installCost;
-    if (grandTotal < 0) grandTotal = 0;
+    var vatAmount = 0;
+    var baseTotal = subtotal - discount + installCost;
+    if (baseTotal < 0) baseTotal = 0;
+    if (vatType === "inclusive") {
+        vatAmount = Math.round(baseTotal * 0.12 * 100) / 100;
+    }
+    var grandTotal = baseTotal + vatAmount;
 
     return {
-        agent: agents[document.getElementById("agentSelect").value],
+        agent: agents[document.getElementById("agentSelect").value] || { name: "", position: "", phone: "", email: "" },
         refNumber: document.getElementById("refNumber").value.trim(),
         clientCompany: document.getElementById("clientCompany").value.trim(),
         clientAddress: document.getElementById("clientAddress").value.trim(),
@@ -377,6 +434,7 @@ function getFormData() {
         discount: discount,
         installCost: installCost,
         vatType: vatType,
+        vatAmount: vatAmount,
         grandTotal: grandTotal,
         notes: customNotes
     };
@@ -410,11 +468,11 @@ function buildItemsTableHTML(data) {
 
     return '<table class="q-items-table">' +
         '<thead><tr>' +
-            '<th style="width:10%;">Item</th>' +
-            '<th style="width:40%;">Description</th>' +
-            '<th class="col-center" style="width:10%;">Qty</th>' +
-            '<th class="col-right" style="width:20%;">Amount</th>' +
-            '<th class="col-right" style="width:20%;">Total</th>' +
+            '<th style="width:8%;">Item</th>' +
+            '<th style="width:50%;">Description</th>' +
+            '<th class="col-center" style="width:8%;">Qty</th>' +
+            '<th class="col-right" style="width:17%;">Amount</th>' +
+            '<th class="col-right" style="width:17%;">Total</th>' +
         '</tr></thead>' +
         '<tbody>' + rows + '</tbody>' +
     '</table>';
@@ -516,7 +574,7 @@ function buildQuotationHTML(data) {
                     '<tr><td class="total-label">Subtotal</td><td class="total-value">' + formatNumber(data.subtotal) + '</td></tr>' +
                     '<tr><td class="total-label">Discount</td><td class="total-value">' + formatNumber(data.discount) + '</td></tr>' +
                     installCostRow +
-                    '<tr><td class="total-label"><em>Value-Added Tax</em></td><td class="total-value"><em>' + vatLabel + '</em></td></tr>' +
+                    '<tr><td class="total-label"><em>Value-Added Tax</em></td><td class="total-value"><em>' + (data.vatType === "inclusive" ? formatNumber(data.vatAmount) : "Exclusive") + '</em></td></tr>' +
                     '<tr class="grand-total"><td class="total-label">Grand Total</td><td class="total-value">' + formatNumber(data.grandTotal) + '</td></tr>' +
                 '</table>' +
                 '<div class="q-signature">' +
@@ -563,14 +621,6 @@ function buildQuotationHTML(data) {
 // ========================
 
 function showPreview() {
-    var agentVal = document.getElementById("agentSelect").value;
-    var company = document.getElementById("clientCompany").value.trim();
-
-    if (!agentVal || !company) {
-        alert("Please select an agent and enter the company name.");
-        return;
-    }
-
     var data = getFormData();
     document.getElementById("quotationPreview").innerHTML = buildQuotationHTML(data);
     document.getElementById("previewOverlay").classList.remove("hidden");
@@ -643,11 +693,11 @@ function generatePDF() {
     var filename = company.replace(/[^a-zA-Z0-9\s-]/g, "").trim() + ".pdf";
 
     var opt = {
-        margin: [0.5, 0, 0.5, 0],
+        margin: [0.5, -0.05, 0.5, 0],
         filename: filename,
-        image: { type: "png", quality: 10 },
+        image: { type: "jpeg", quality: 0.85 },
         html2canvas: {
-            scale: 2,
+            scale: 1.5,
             useCORS: true,
             allowTaint: true,
             letterRendering: true,
