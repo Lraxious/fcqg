@@ -186,6 +186,10 @@ input[type="number"]::-webkit-outer-spin-button {
     margin-top: 0;
 }
 
+.mt-14 {
+    margin-top: 14px !important;
+}
+
 /* ========================
    BUTTONS
    ======================== */
@@ -348,6 +352,39 @@ button {
     color: var(--text-dim);
     margin-top: 2px;
     line-height: 1.4;
+}
+
+.order-item-actions {
+    display: flex;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.btn-move {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card);
+    color: var(--text-dim);
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    padding: 0;
+}
+
+.btn-move:active {
+    background: var(--white);
+    color: var(--bg);
+    border-color: var(--white);
+}
+
+.btn-move:disabled {
+    opacity: 0.25;
+    cursor: default;
 }
 
 .btn-x {
@@ -741,6 +778,7 @@ button {
 .q-ref-row {
     vertical-align: bottom !important;
     padding-bottom: 6px;
+    padding-left: 12px;
 }
 
 td.q-cl {
@@ -755,6 +793,11 @@ td.q-cc {
 
 td.q-cv {
     padding: 3px 6px;
+}
+
+/* Right-side labels need left spacing from the left value column */
+.q-info-table tr td:nth-child(4).q-cl {
+    padding-left: 12px;
 }
 
 .q-dark-line {

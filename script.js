@@ -163,6 +163,16 @@ function stepQty(index, delta) {
     recalcTotals();
 }
 
+function moveItem(index, direction) {
+    var newIndex = index + direction;
+    if (newIndex < 0 || newIndex >= orderItems.length) return;
+    var temp = orderItems[index];
+    orderItems[index] = orderItems[newIndex];
+    orderItems[newIndex] = temp;
+    renderOrderTable();
+    recalcTotals();
+}
+
 function renderOrderTable() {
     var container = document.getElementById("orderItems");
     var emptyMsg = document.getElementById("emptyMsg");
@@ -182,7 +192,11 @@ function renderOrderTable() {
                     '<div class="order-item-name">' + escapeHTML(item.name) + '</div>' +
                     '<div class="order-item-desc">' + escapeHTML(item.description).replace(/\n/g, ' / ') + '</div>' +
                 '</div>' +
-                '<button class="btn-x" onclick="removeItem(' + i + ')">X</button>' +
+                '<div class="order-item-actions">' +
+                    '<button class="btn-move" onclick="moveItem(' + i + ', -1)"' + (i === 0 ? ' disabled' : '') + '>&uarr;</button>' +
+                    '<button class="btn-move" onclick="moveItem(' + i + ', 1)"' + (i === orderItems.length - 1 ? ' disabled' : '') + '>&darr;</button>' +
+                    '<button class="btn-x" onclick="removeItem(' + i + ')">X</button>' +
+                '</div>' +
             '</div>' +
             '<div class="order-item-controls">' +
                 '<div class="qty-stepper">' +
