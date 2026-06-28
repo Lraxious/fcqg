@@ -659,11 +659,34 @@ function buildQuotationHTML(data) {
 // PREVIEW & PDF
 // ========================
 
+function scalePreview() {
+    var page = document.getElementById("quotationPreview");
+    var overlay = document.getElementById("previewOverlay");
+    if (overlay.classList.contains("hidden")) return;
+    var availableWidth = overlay.clientWidth - 24; // minus padding
+    if (availableWidth < 800) {
+        var scale = availableWidth / 800;
+        page.style.transform = "scale(" + scale + ")";
+        page.style.transformOrigin = "top left";
+        page.style.width = "800px";
+        page.style.minWidth = "800px";
+        page.style.marginBottom = -(page.scrollHeight * (1 - scale)) + "px";
+    } else {
+        page.style.transform = "";
+        page.style.width = "";
+        page.style.minWidth = "";
+        page.style.marginBottom = "";
+    }
+}
+
 function showPreview() {
     var data = getFormData();
     document.getElementById("quotationPreview").innerHTML = buildQuotationHTML(data);
     document.getElementById("previewOverlay").classList.remove("hidden");
+    scalePreview();
 }
+
+window.addEventListener("resize", scalePreview);
 
 // Convert an image element's src to an inline base64 data URL
 function imgToBase64(img) {
