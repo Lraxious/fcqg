@@ -15,7 +15,7 @@
         <!-- Header -->
         <header class="app-header">
             <img src="assets/imgs/fastcore-logo.png" alt="FastCore" class="app-logo" onerror="this.style.display='none'">
-            <div class="app-title">Quotation Generator</div>
+            <div class="app-title">Quotation Generator - Beta (v0.1)</div>
         </header>
 
         <!-- Agent Selector -->
@@ -131,6 +131,18 @@
                     <input type="number" id="runGrandTotal" value="0.00" min="0" step="0.01" onchange="editGrandTotal(this.value)">
                 </div>
             </div>
+        </section>
+
+        <!-- Optional Accessories -->
+        <section class="card">
+            <div class="card-heading">Optional Accessories</div>
+            <label class="toggle-row">
+                <input type="checkbox" id="optionalToggle">
+                <div class="toggle-text">
+                    <span class="toggle-title">Include in quotation</span>
+                    <span class="toggle-desc">Adds a fixed table of optional accessories (push buttons, brackets, remotes, etc.) below the totals section</span>
+                </div>
+            </label>
         </section>
 
         <!-- Notes -->

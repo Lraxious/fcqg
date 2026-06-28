@@ -280,6 +280,64 @@ button {
    ADD ROW
    ======================== */
 
+.toggle-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 4px 0;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.toggle-title {
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.toggle-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.4;
+}
+
+.toggle-row input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--text-dim);
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.toggle-row input[type="checkbox"]:checked {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.toggle-row input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
 .add-row {
     display: flex;
     gap: 8px;

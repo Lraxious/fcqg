@@ -39,6 +39,8 @@ var agents = [
 var orderItems = []; // { productId, name, description, qty, price, icon }
 var customNotes = []; // user-added notes
 
+var optionalAccessoryIds = ["slim-push", "u-bracket", "touch-free", "wireless-remote", "key-switch", "rfid-card"];
+
 // Set today's date as default
 document.getElementById("quoteDate").valueAsDate = new Date();
 
@@ -436,7 +438,8 @@ function getFormData() {
         vatType: vatType,
         vatAmount: vatAmount,
         grandTotal: grandTotal,
-        notes: customNotes
+        notes: customNotes,
+        showOptional: document.getElementById("optionalToggle").checked
     };
 }
 
@@ -467,6 +470,40 @@ function buildItemsTableHTML(data) {
     }).join("");
 
     return '<table class="q-items-table">' +
+        '<thead><tr>' +
+            '<th style="width:8%;">Item</th>' +
+            '<th style="width:50%;">Description</th>' +
+            '<th class="col-center" style="width:8%;">Qty</th>' +
+            '<th class="col-right" style="width:17%;">Amount</th>' +
+            '<th class="col-right" style="width:17%;">Total</th>' +
+        '</tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+    '</table>';
+}
+
+function buildOptionalTableHTML(data) {
+    if (!data.showOptional) return '';
+
+    var rows = optionalAccessoryIds.map(function (id) {
+        var product = products.find(function (p) { return p.id === id; });
+        if (!product) return '';
+        var iconHTML = product.icon
+            ? '<img src="' + product.icon + '" alt="" class="item-icon">'
+            : '';
+        return '<tr>' +
+            '<td class="td-icon">' + iconHTML + '</td>' +
+            '<td>' +
+                '<div class="item-name">' + escapeHTML(product.name) + '</div>' +
+                '<div class="item-desc">' + escapeHTML(product.description) + '</div>' +
+            '</td>' +
+            '<td class="td-center">1</td>' +
+            '<td class="td-right">' + formatNumber(product.basePrice) + '</td>' +
+            '<td class="td-right-total">' + formatNumber(product.basePrice) + '</td>' +
+        '</tr>';
+    }).join("");
+
+    return '<div class="q-optional-header" style="font-weight:700;font-size:10pt;margin:16px 0 6px 0;">&#10038;&nbsp; OPTIONAL ACCESSORIES</div>' +
+        '<table class="q-items-table">' +
         '<thead><tr>' +
             '<th style="width:8%;">Item</th>' +
             '<th style="width:50%;">Description</th>' +
@@ -513,10 +550,10 @@ function buildQuotationHTML(data) {
         '<!-- Sales Quotation Info -->' +
         '<table class="q-info-table">' +
             '<colgroup>' +
-                '<col style="width:auto;">' +
+                '<col style="width:1%;">' +
                 '<col style="width:10px;">' +
-                '<col style="width:45%;">' +
                 '<col style="width:auto;">' +
+                '<col style="width:1%;">' +
                 '<col style="width:10px;">' +
                 '<col style="width:auto;">' +
             '</colgroup>' +
@@ -584,6 +621,8 @@ function buildQuotationHTML(data) {
                 '</div>' +
             '</div>' +
         '</div>' +
+
+        buildOptionalTableHTML(data) +
 
         '<hr class="q-red-line">' +
 
